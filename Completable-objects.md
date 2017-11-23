@@ -20,7 +20,7 @@ As you can see from the example, the consumer doesn't have to use any methods fr
 Please note that the actual algorithm that produces the properties is usually sequential. For an image, it means that usually the header comes before the bitmap data, so if you wait for the image size, the pixels will not be loaded. However, it is up to the actual class which properties come first.
 
 ## Creating completable types
-If you have a sequential algorithm, the _[Completable](https://github.com/IllidanS4/SharpUtils/blob/master/ObjectModel/Completable.cs)_ should be inherited from to make the implementation easier. It ensures that all methods are implemented correctly, and wraps the code that produces the properties into the completable pattern.
+If you have a sequential algorithm, the _[Completable](https://github.com/IllidanS4/SharpUtils/blob/master/ObjectModel/Completable.cs)_ class should be inherited from to make the implementation easier. It ensures that all methods are implemented correctly, and wraps the code that produces the properties into the completable pattern.
 
 The constructor of a completable class should only store (and validate) its parameters and the rest of the code should be contained in the _Completion_ method. The best way to implement the method is by using iterator blocks.
 

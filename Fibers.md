@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 
 A fiber is a lightweight object similar to a thread with its own evaluation stack, but multiple fibers cannot run parallel to each other in a single thread. While the execution of threads is scheduled by the system, the application must explicitly switch between fibers in order to run them.
 
@@ -6,7 +6,7 @@ A fiber is a lightweight object similar to a thread with its own evaluation stac
 
 The purpose of fibers has become narrower since multiple CPUs started being more common. Fibers can be still used for things like simulating a state machine or for concurrect but synchronised tasks. In *SharpUtils* the only purpose of fibers is in the *[IterEnumerable](https://github.com/IllidanS4/SharpUtils/blob/master/Collections/Reactive/IterEnumerable.cs)* class in [Reactive collections](Reactive-collections).
 
-##Usage
+## Usage
 
 The *Fiber* and *VirtualFiber* classes differ only in their implementation, and both are derived from *[FiberBase](https://github.com/IllidanS4/SharpUtils/blob/master/Threads/FiberBase.cs)*, so while I will stick to *Fiber* in this example, the other class may be used equally.
 

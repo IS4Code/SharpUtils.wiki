@@ -42,7 +42,7 @@ This class turns a standard collection in the "pull" model to the "push" model. 
 
 The opposite conversion, i.e. "push" to "pull" is non-trivial, because it needs interrupting the _Iterate_ method to execute code outside of it. That is also a big reason for using the "pull" model by default, because the opposite conversion is much harder. The solution in this project, _[IterEnumerable](https://github.com/IllidanS4/SharpUtils/blob/master/Collections/Reactive/IterEnumerable.cs)_, is using fibers (either implemented by threads, or supported by WinApi).
 
-##Links and LINQ
+## Links and LINQ
 Now that we have the necessary basis for iterable collections (from now on, "iterable" will refer to "push"-based collections, while "enumerable" will refer to "pull"-based collection), there is still no way to modify, filter, or otherly process the elements in a generic way. Such a class must be both _IIterable_, because we need to iterate it, of course, but also _IIterator_ in a way, because it must be used by its underlying iterable collection.
 
 I have split this class into two concepts. The first is _[IIteratorLink](https://github.com/IllidanS4/SharpUtils/blob/master/Collections/Reactive/IIteratorLink.cs)_ which is something that can be provided with elements, but can be also passively observed by other iterators. _Subscribe_ adds a "listener" to the object which will be given all elements that are pushed to the iterator. However, we also need a way to actually combine the link with an iterable to produce a new iterable collection.
